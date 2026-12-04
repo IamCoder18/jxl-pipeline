@@ -46,7 +46,7 @@ third-party Python packages. Everything else is plain files.
 ## Install
 
 ```bash
-git clone <this-repo> ~/apps/jxl-pipeline
+git clone https://github.com/IamCoder18/jxl-pipeline.git ~/apps/jxl-pipeline
 # obtain cjxl/djxl, e.g. your distro package or a source build:
 #   sudo apt install libjxl-tools        # or build from github.com/libjxl/libjxl
 ```

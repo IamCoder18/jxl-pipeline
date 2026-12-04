@@ -25,7 +25,7 @@ classifiers = [
 dependencies = []
 
 [project.urls]
-Documentation = "https://example.invalid/jxl-pipeline/docs"
+Documentation = "https://github.com/IamCoder18/jxl-pipeline/tree/main/docs"
 
 [project.scripts]
 jxl-pipeline = "jxl_pipeline:main"

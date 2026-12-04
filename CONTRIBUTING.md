@@ -18,7 +18,7 @@ photo archives — **correctness and data safety come before everything else.**
 ## Development setup
 
 ```bash
-git clone <repo> && cd jxl-pipeline
+git clone https://github.com/IamCoder18/jxl-pipeline.git && cd jxl-pipeline
 python3 -m py_compile jxl_pipeline.py
 python3 jxl_pipeline.py selftest
 ```
