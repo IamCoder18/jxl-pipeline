@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "jxl-pipeline"
-version = "2.1.0"
-description = "Enterprise-grade lossless JPEG -> JPEG XL batch pipeline with per-file byte-exact verification"
+version = "2.1.1"
+description = "Robust lossless JPEG -> JPEG XL batch pipeline with per-file byte-exact verification"
 readme = "README.md"
 requires-python = ">=3.11"
 license = { file = "LICENSE" }

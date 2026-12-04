@@ -3,6 +3,13 @@
 All notable changes to this project are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com/); versioning: [SemVer](https://semver.org/).
 
+## [2.1.1] - 2026-12-04
+
+### Changed
+- Documentation: describe the project by its actual features instead of
+  "enterprise" branding (no functional changes; such claims would require a
+  formal hardening/review process this project has not undergone).
+
 ## [2.1.0] - 2026-12-04
 
 ### Changed
@@ -16,7 +23,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/); versioning: [SemVer](ht
 
 ## [2.0.0] - 2026-12-04
 
-Enterprise hardening release.
+Reliability and operations hardening release.
 
 ### Added
 - Versioned SQLite schema migrations (`MIGRATIONS`, transactional, with

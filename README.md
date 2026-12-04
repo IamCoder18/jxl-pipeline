@@ -1,6 +1,6 @@
 # jxl-pipeline
 
-Enterprise-grade **lossless JPEG → JPEG XL** batch pipeline.
+Robust **lossless JPEG → JPEG XL** batch pipeline.
 
 Converts a directory of JPEGs to `.jxl` using [libjxl][libjxl] **lossless JPEG
 recompression** (`jbrd`): the decoder reconstructs the *byte-identical*
@@ -20,7 +20,7 @@ third-party Python packages. Everything else is plain files.
   reconstruction, verified per file by SHA-256 round-trip
 - **Resumable + self-healing** — skip completed work; detect modified
   sources, changed settings and bit-rot; re-queue and repair automatically
-- **Enterprise reliability** — versioned schema migrations, atomic durable
+- **Reliability** — versioned schema migrations, atomic durable
   writes (tmp + fsync + rename), singleton locking with stale detection,
   retries with exponential backoff, per-file timeouts, graceful shutdown
 - **Tamper-evident audit** — SHA-256 hash-chained JSONL audit log, verified

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-jxl_pipeline.py — enterprise-grade lossless JPEG → JPEG XL batch pipeline.
+jxl_pipeline.py — robust lossless JPEG → JPEG XL batch pipeline.
 
 Design goals
 ------------
@@ -11,7 +11,7 @@ Design goals
   sqlite3, WAL — no services, no Docker, no external dependencies). Re-runs
   skip completed work, re-queue stale work (modified sources, changed
   settings, bit-rot) and repair it.
-* Enterprise reliability: versioned schema migrations, atomic durable writes,
+* Reliability: versioned schema migrations, atomic durable writes,
   singleton locking with stale-lock detection, retries with backoff, per-file
   timeouts, graceful shutdown, state-machine transition guards, preflight
   checks, hash-chained tamper-evident audit log, monitoring heartbeat, and
@@ -62,7 +62,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 
-__version__ = "2.1.0"
+__version__ = "2.1.1"
 APP_NAME = "jxl-pipeline"
 LOG = logging.getLogger("jxl")
 
@@ -1697,7 +1697,7 @@ def cmd_selftest(cfg: Config, args, run_id, audit, db: Database, stop) -> int:
 def build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(
         prog=APP_NAME,
-        description=f"{APP_NAME} v{__version__} — enterprise lossless JPEG → JPEG XL pipeline.",
+        description=f"{APP_NAME} v{__version__} — robust lossless JPEG → JPEG XL batch pipeline.",
         formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--version", action="version",
                     version=f"{APP_NAME} {__version__}")
