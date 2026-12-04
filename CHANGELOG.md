@@ -3,6 +3,17 @@
 All notable changes to this project are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com/); versioning: [SemVer](https://semver.org/).
 
+## [2.1.0] - 2026-12-04
+
+### Changed
+- **State directory now follows the XDG Base Directory spec.** Default is
+  `$XDG_STATE_HOME/jxl-pipeline` (`~/.local/state/jxl-pipeline`) instead of
+  a `jxl-pipeline/state` folder in the current directory. Precedence:
+  `--state-dir` → `$JXL_PIPELINE_STATE_DIR` → `$XDG_STATE_HOME/jxl-pipeline`
+  → pre-existing legacy `./jxl-pipeline/state` (kept as a fallback with a
+  deprecation note so existing deployments and in-flight runs keep working)
+  → create the XDG path.
+
 ## [2.0.0] - 2026-12-04
 
 Enterprise hardening release.

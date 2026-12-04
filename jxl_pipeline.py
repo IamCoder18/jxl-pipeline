@@ -62,7 +62,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 
-__version__ = "2.0.0"
+__version__ = "2.1.0"
 APP_NAME = "jxl-pipeline"
 LOG = logging.getLogger("jxl")
 
@@ -184,6 +184,37 @@ CONFIG_KEYS = {
     "min_free_disk", "limit",
 }
 
+STATE_DIR_SLUG = "jxl-pipeline"
+
+
+def resolve_state_dir(cli_value: str | None) -> Path:
+    """Resolve the state directory per precedence:
+
+    1. explicit --state-dir
+    2. $JXL_PIPELINE_STATE_DIR
+    3. $XDG_STATE_HOME/jxl-pipeline  (XDG Base Directory spec;
+       default ~/.local/state/jxl-pipeline)
+    4. legacy ./jxl-pipeline/state, only if it already exists (smooth
+       migration for pre-XDG deployments; a deprecation note is printed)
+    5. create $XDG_STATE_HOME/jxl-pipeline
+    """
+    if cli_value:
+        return Path(cli_value).expanduser()
+    env = os.environ.get("JXL_PIPELINE_STATE_DIR")
+    if env:
+        return Path(env).expanduser()
+    xdg = os.environ.get("XDG_STATE_HOME")
+    base = Path(xdg).expanduser() if xdg else Path.home() / ".local" / "state"
+    xdg_dir = base / STATE_DIR_SLUG
+    if xdg_dir.exists():
+        return xdg_dir
+    legacy = Path.cwd() / STATE_DIR_SLUG / "state"
+    if legacy.exists():
+        print(f"note: using legacy state dir {legacy}; consider moving it to "
+              f"{xdg_dir}", file=sys.stderr)
+        return legacy
+    return xdg_dir
+
 
 @dataclasses.dataclass
 class Config:
@@ -226,7 +257,7 @@ class Config:
         try:
             src = Path(a.src).expanduser().resolve()
             dst = Path(a.dst).expanduser().resolve()
-            state_dir = Path(a.state_dir).expanduser().resolve()
+            state_dir = resolve_state_dir(a.state_dir).resolve()
         except OSError as e:
             raise ConfigError(f"bad path configuration: {e}")
         exts = tuple("." + e.strip().lower().lstrip(".")
@@ -1675,8 +1706,12 @@ def build_parser() -> argparse.ArgumentParser:
     g.add_argument("--config", help="TOML config file (CLI flags override)")
     g.add_argument("--src", default="phone-import/Camera", help="source directory of JPEGs")
     g.add_argument("--dst", default="phone-import/Camera-jxl", help="output directory for .jxl")
-    g.add_argument("--state-dir", default="jxl-pipeline/state",
-                   help="directory for DB, logs, lock, backups and temp files")
+    g.add_argument("--state-dir", default=None,
+                   help="state directory (DB, logs, lock, backups, temp). "
+                        "Default: $JXL_PIPELINE_STATE_DIR, else "
+                        "$XDG_STATE_HOME/jxl-pipeline "
+                        "(~/.local/state/jxl-pipeline), else a pre-existing "
+                        "legacy ./jxl-pipeline/state")
     g.add_argument("--encoder", default="cjxl", help="encoder binary (or path)")
     g.add_argument("--decoder", default="djxl", help="decoder binary (or path)")
     g.add_argument("--encoder-arg", action="append", default=[],

@@ -89,6 +89,42 @@ Run `jxl_pipeline.py <command> --help` for all options. Common highlights:
 `--sample N --seed S` (deterministic pilot subsets), `--limit N`
 (scheduler-friendly batches), `--workers N`, `--dry-run`, `--config file.toml`.
 
+## State location
+
+Runtime state lives in a dedicated **state directory** (DB, logs, lock,
+backups, heartbeat, temp), resolved by precedence
+([XDG Base Directory spec][xdg]):
+
+1. `--state-dir PATH` (explicit)
+2. `$JXL_PIPELINE_STATE_DIR`
+3. `$XDG_STATE_HOME/jxl-pipeline` — i.e. `~/.local/state/jxl-pipeline`
+   by default
+4. legacy `./jxl-pipeline/state` — only if it already exists (smooth
+   migration for pre-2.1 deployments; a deprecation note is printed)
+
+New deployments get the XDG path automatically. To migrate an existing
+deployment: stop all runs, then
+`mv jxl-pipeline/state ~/.local/state/jxl-pipeline`. State is *data* — it is
+never part of the git repository.
+
+Contents of the state directory:
+
+```
+state/
+  pipeline.db              SQLite state store (WAL) — full lifecycle per file
+  pipeline.lock            singleton lock (flock, stale-lock detection)
+  heartbeat.json           live progress for external monitoring
+  logs/
+    run-<id>.log           human-readable log of each run
+    audit.jsonl            hash-chained, tamper-evident audit stream
+  backups/                 timestamped, integrity-checked DB backups
+  reports/                 per-run JSON summaries (written by `run`)
+  tmp/                     scratch for atomic writes (safe to delete)
+  tune/                    tuning results (results-*.json)
+```
+
+[xdg]: https://specifications.freedesktop.org/basedir-spec/latest/
+
 ## Configuration
 
 All options are CLI flags; a TOML file can supply defaults (`--config`,
