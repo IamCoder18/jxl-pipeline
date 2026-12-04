@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# Pipeline runtime state (DB, logs, artifacts — data, not code)
+state/
+*.db
+*.db-wal
+*.db-shm
+
+# Editors / OS
+.DS_Store
+*.swp
+.idea/
+.vscode/
